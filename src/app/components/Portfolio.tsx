@@ -4,6 +4,9 @@ import { useState, useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import cashMacanayaCover from "../../../1-Photo de Cash Macanaya. jpg.jpg";
+import jacksonKondiliCover from "../../../2- jackson-kondili-srIQDwnmiPU-unsplash.jpg";
+import tirzaVanDijkCover from "../../../3-tirza-van-dijk-o1SKqmgSDbg-unsplash.jpg";
 
 interface Article {
   id: number;
@@ -12,6 +15,7 @@ interface Article {
   category: string;
   date: string;
   image: string;
+  imageAlt: string;
 }
 
 interface PortfolioProps {
@@ -35,27 +39,30 @@ export function Portfolio({
   const articles: Article[] = [
     {
       id: 1,
-      title: "Stratégies de croissance pour les entreprises africaines à l'ère de l'IA",
-      excerpt: "L'Afrique ne gagnera pas en copiant la Silicon Valley, mais en construisant son propre modèle de croissance.",
-      category: "Stratégie",
+      title: "L’intelligence artificielle au service des entreprises africaines",
+      excerpt: "Imaginer des solutions technologiques ancrées dans les réalités et les ambitions du continent.",
+      category: "Technologie",
       date: "12 juillet 2025",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1080&q=80",
+      image: cashMacanayaCover,
+      imageAlt: "Photo de Cash Macanaya",
     },
     {
       id: 2,
-      title: "Design Thinking en Afrique : repenser l'expérience utilisateur",
-      excerpt: "Concevoir pour l'Afrique commence par comprendre l'humain africain. Les usages ne sont jamais séparés de leur contexte.",
+      title: "Repenser l’expérience utilisateur en Afrique",
+      excerpt: "Concevoir des services utiles commence par l’écoute des personnes et la compréhension de leurs usages.",
       category: "Design",
       date: "28 juin 2025",
-      image: "https://images.unsplash.com/photo-1732284081090-8880f1e1905b?w=1080&q=80",
+      image: jacksonKondiliCover,
+      imageAlt: "Photographie de Jackson Kondili",
     },
     {
       id: 3,
-      title: "Eroïste : design, technologie et stratégie au service des entreprises africaines",
-      excerpt: "Une nouvelle génération de studio pour accompagner les organisations africaines ambitieuses.",
+      title: "Eroiste, studio de design et de technologie",
+      excerpt: "Une équipe engagée aux côtés des organisations qui font avancer le continent.",
       category: "Studio",
       date: "15 mai 2025",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&q=80",
+      image: tirzaVanDijkCover,
+      imageAlt: "Photographie de Tirza van Dijk",
     },
   ];
 
@@ -142,7 +149,8 @@ export function Portfolio({
             variant="outline"
             className="border-[rgba(8,8,8,0.15)] text-[#191924] hover:border-[#1B5BFF] hover:text-[#191924] hover:bg-[#1B5BFF]/10 rounded-full px-6 py-2 text-sm font-medium"
           >
-            → Voir tous les articles
+            Voir tous les articles
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>
 
@@ -180,7 +188,7 @@ export function Portfolio({
               <div className="relative rounded-2xl overflow-hidden h-80 border border-[rgba(8,8,8,0.06)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-xl">
                 <ImageWithFallback
                   src={article.image}
-                  alt={article.title}
+                  alt={article.imageAlt}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#191924]/90 via-[#191924]/20 to-transparent" />

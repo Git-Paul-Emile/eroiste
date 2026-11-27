@@ -26,7 +26,7 @@ const projects: Project[] = [
   {
     id: 1,
     title: "SAMS ERP",
-    category: ["Web & App", "AI & Tech"],
+    category: ["Site et application", "IA et technologie"],
     year: "2025",
     client: "Savonnerie Moderne du Sénégal",
     description: "ERP industriel sur mesure conçu pour centraliser l'ensemble des activités d'un fabricant de produits d'hygiène : production, stocks, achats, ventes, finance et facturation. Pilotage en temps réel via des tableaux de bord et indicateurs de performance.",
@@ -38,7 +38,7 @@ const projects: Project[] = [
   {
     id: 2,
     title: "Agent Tracker",
-    category: ["Mobile", "Web & App"],
+    category: ["Mobile", "Site et application"],
     year: "2025",
     client: "Agent Tracker",
     description: "Refonte complète de l'expérience utilisateur d'une application de pilotage des équipes commerciales terrain. Architecture de l'information repensée, approche media-first et interface optimisée pour un usage quotidien sur mobile et tablette.",
@@ -50,7 +50,7 @@ const projects: Project[] = [
   {
     id: 3,
     title: "Studios Kouratier",
-    category: ["Branding"],
+    category: ["Identité visuelle"],
     year: "2025",
     client: "Studios Kouratier",
     description: "Conception d'une identité visuelle complète pour une agence audiovisuelle guinéenne. Logo, charte graphique, papeterie institutionnelle et système graphique évolutif pour le digital et l'impression.",
@@ -62,14 +62,14 @@ const projects: Project[] = [
   }
 ]
 
-const categories = ["All", "Branding", "Web & App", "AI & Tech", "Mobile"]
+const categories = ["Tous", "Identité visuelle", "Site et application", "IA et technologie", "Mobile"]
 
 interface WorkProps {
   onNavigateToContact?: () => void
 }
 
 export function Work({ onNavigateToContact }: WorkProps = {}) {
-  const [activeFilter, setActiveFilter] = useState("All")
+  const [activeFilter, setActiveFilter] = useState("Tous")
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [filteredProjects, setFilteredProjects] = useState(projects)
@@ -80,7 +80,7 @@ export function Work({ onNavigateToContact }: WorkProps = {}) {
   }, [])
 
   useEffect(() => {
-    if (activeFilter === "All") {
+    if (activeFilter === "Tous") {
       setFilteredProjects(projects)
     } else {
       setFilteredProjects(
@@ -96,25 +96,25 @@ export function Work({ onNavigateToContact }: WorkProps = {}) {
         <div className="max-w-7xl mx-auto">
           <div className={`transition-all duration-1000 transform ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-light mb-6 tracking-tight">
-              Selected Works
+              Projets sélectionnés
             </h1>
             <p className="text-lg text-[#444240] mb-8 max-w-2xl leading-relaxed">
-              Crafting digital experiences that matter
+              Créons des expériences numériques qui comptent.
             </p>
             
             {/* Compteurs animés */}
             <div className="flex flex-wrap gap-8 text-sm text-[#444240]">
               <div>
                 <span className="text-2xl font-bold text-[#191924]">{projects.length}</span>
-                <span className="ml-2">Projects</span>
+                <span className="ml-2">Projets</span>
               </div>
               <div>
                 <span className="text-2xl font-bold text-[#191924]">6</span>
-                <span className="ml-2">Industries</span>
+                <span className="ml-2">Secteurs</span>
               </div>
               <div>
                 <span className="text-2xl font-bold text-[#191924]">12</span>
-                <span className="ml-2">Countries</span>
+                <span className="ml-2">Pays</span>
               </div>
             </div>
           </div>
@@ -148,7 +148,7 @@ export function Work({ onNavigateToContact }: WorkProps = {}) {
             {/* Toggle vue + compteur */}
             <div className="flex items-center gap-4">
               <span className="text-sm text-[#444240]">
-                Showing <span className="text-[#191924] font-medium">{filteredProjects.length}</span> of {projects.length}
+                Projets affichés : <span className="text-[#191924] font-medium">{filteredProjects.length}</span> sur {projects.length}
               </span>
               <div className="flex gap-2 border border-[rgba(8,8,8,0.12)] rounded-lg p-1">
                 <button
@@ -334,7 +334,7 @@ export function Work({ onNavigateToContact }: WorkProps = {}) {
                   <span className="text-[#191924] font-medium">{selectedProject.client}</span>
                 </div>
                 <div>
-                  <span className="block text-[#8A8780]">Year</span>
+                  <span className="block text-[#8A8780]">Année</span>
                   <span className="text-[#191924] font-medium">{selectedProject.year}</span>
                 </div>
               </div>

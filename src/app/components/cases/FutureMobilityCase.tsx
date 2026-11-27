@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { ArrowLeft, Calendar, Users, Car, Zap, Wifi, MapPin, Battery, Shield } from 'lucide-react'
+import { ArrowLeft, Calendar, Users, Car, Zap, Wifi, MapPin, Battery, Shield, CircleCheck } from 'lucide-react'
 import { ImageWithFallback } from '../figma/ImageWithFallback'
 import { Button } from '../ui/button'
 
@@ -373,11 +373,11 @@ export function FutureMobilityCase({ onBack }: CasePageProps) {
                         <div className="space-y-2">
                           <div className="flex justify-between text-xs">
                             <span className="text-gray-400">Collision Detection</span>
-                            <span className="text-green-400">✓ Active</span>
+                            <span className="inline-flex items-center gap-1 text-green-400"><CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />Actif</span>
                           </div>
                           <div className="flex justify-between text-xs">
                             <span className="text-gray-400">Emergency Response</span>
-                            <span className="text-green-400">✓ Ready</span>
+                            <span className="inline-flex items-center gap-1 text-green-400"><CircleCheck className="h-3.5 w-3.5" aria-hidden="true" />Prêt</span>
                           </div>
                         </div>
                       </>

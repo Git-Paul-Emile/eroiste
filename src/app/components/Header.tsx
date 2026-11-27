@@ -79,6 +79,7 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
   }, [lastScrollY])
 
   const menuItems = [
+    { label: 'Accueil', page: 'home' as const },
     { label: 'Travail', page: 'work' as const },
     { label: 'Manifeste', page: 'blog' as const },
     { label: 'Notre Royaume', page: 'studio' as const },
@@ -124,9 +125,12 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
 
   const handleNavClick = (page: typeof currentPage | null, href?: string) => {
     setIsMenuOpen(false)
-    
-    if (page && page !== currentPage) {
+
+    const isPageChange = page !== null && page !== currentPage
+    if (page && isPageChange) {
       onPageChange(page)
+    } else if (page === 'home' && !href) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     
     if (href && (!page || page === 'home')) {
@@ -135,7 +139,7 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' })
         }
-      }, page && page !== currentPage ? 100 : 0)
+      }, isPageChange ? 100 : 0)
     }
   }
 
@@ -262,8 +266,9 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
         {/* Top bar with logo and close button */}
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-6 flex justify-between items-center">
           <button
-            onClick={() => onPageChange('home')}
-            className="hover:opacity-80 transition-all duration-300"
+            onClick={() => handleNavClick('home')}
+            aria-label="Retour à l’accueil"
+            className="block max-w-[180px] hover:opacity-80 transition-all duration-300"
             style={{
               opacity: isMenuOpen ? 1 : 0,
               transform: isMenuOpen ? 'translateY(0)' : 'translateY(-20px)',
@@ -273,7 +278,8 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
             <img
               src={logo2}
               alt="Eroiste"
-              className="h-10 w-auto"
+              className="block h-10 w-auto max-w-[180px] object-contain"
+              style={{ filter: 'brightness(0) invert(1)' }}
             />
           </button>
           <button
