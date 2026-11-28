@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { ImageWithFallback } from './figma/ImageWithFallback'
+import { manifestoImages } from '../data/manifestoImages'
 
 interface BusinessCase {
   id: number
@@ -28,7 +29,7 @@ export function BusinessCases({ onCaseClick }: BusinessCasesProps) {
       id: 1,
       name: "Digital Ecosystem",
       category: "Tech Platform",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwZWNvc3lzdGVtfGVufDF8fHx8MTc1NzUzODk4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      image: manifestoImages.studio,
       description: "Comprehensive digital transformation for enterprise clients"
     },
     {

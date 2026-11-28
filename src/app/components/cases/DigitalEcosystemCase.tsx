@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { ArrowLeft, Calendar, Users, Target, TrendingUp, CheckCircle, Clock, Globe, Zap } from 'lucide-react'
 import { ImageWithFallback } from '../figma/ImageWithFallback'
 import { Button } from '../ui/button'
+import { manifestoImages } from '../../data/manifestoImages'
 
 interface CasePageProps {
   onBack: () => void
@@ -128,7 +129,7 @@ export function DigitalEcosystemCase({ onBack }: CasePageProps) {
             <div className={`${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`} style={{ animationDelay: '200ms' }}>
               <div className="relative">
                 <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkaWdpdGFsJTIwZWNvc3lzdGVtfGVufDF8fHx8MTc1NzUzODk4OXww&ixlib=rb-4.1.0&q=80&w=1080"
+                  src={manifestoImages.studio}
                   alt="Digital Ecosystem Platform"
                   className="w-full h-96 object-cover rounded-2xl"
                 />

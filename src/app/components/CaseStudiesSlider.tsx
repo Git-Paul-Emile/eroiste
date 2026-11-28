@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from './ui/button'
 import { ImageWithFallback } from './figma/ImageWithFallback'
+import { manifestoImages } from '../data/manifestoImages'
 
 interface CaseStudy {
   id: number
@@ -25,7 +26,7 @@ export function CaseStudiesSlider() {
       title: "Transformation Digitale FinTech",
       description: "Redéfinition complète de l'expérience utilisateur pour une plateforme financière innovante",
       tag: "Tech",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmaW50ZWNoJTIwZGFzaGJvYXJkfGVufDF8fHx8MTc1NzUzODk4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      image: manifestoImages.studio,
       gradient: "from-yellow-600/20 to-orange-600/20"
     },
     {

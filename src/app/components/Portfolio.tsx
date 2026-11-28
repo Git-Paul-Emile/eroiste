@@ -4,9 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import cashMacanayaCover from "../../../1-Photo de Cash Macanaya. jpg.jpg";
-import jacksonKondiliCover from "../../../2- jackson-kondili-srIQDwnmiPU-unsplash.jpg";
-import tirzaVanDijkCover from "../../../3-tirza-van-dijk-o1SKqmgSDbg-unsplash.jpg";
+import { manifestoImages } from "../data/manifestoImages";
 
 interface Article {
   id: number;
@@ -43,8 +41,8 @@ export function Portfolio({
       excerpt: "Imaginer des solutions technologiques ancrées dans les réalités et les ambitions du continent.",
       category: "Technologie",
       date: "12 juillet 2025",
-      image: cashMacanayaCover,
-      imageAlt: "Photo de Cash Macanaya",
+      image: manifestoImages.growth,
+      imageAlt: "Illustration de l’intelligence artificielle pour les entreprises africaines",
     },
     {
       id: 2,
@@ -52,8 +50,8 @@ export function Portfolio({
       excerpt: "Concevoir des services utiles commence par l’écoute des personnes et la compréhension de leurs usages.",
       category: "Design",
       date: "28 juin 2025",
-      image: jacksonKondiliCover,
-      imageAlt: "Photographie de Jackson Kondili",
+      image: manifestoImages.design,
+      imageAlt: "Illustration du design d’expérience utilisateur en Afrique",
     },
     {
       id: 3,
@@ -61,8 +59,8 @@ export function Portfolio({
       excerpt: "Une équipe engagée aux côtés des organisations qui font avancer le continent.",
       category: "Studio",
       date: "15 mai 2025",
-      image: tirzaVanDijkCover,
-      imageAlt: "Photographie de Tirza van Dijk",
+      image: manifestoImages.studio,
+      imageAlt: "Illustration de stratégie et de technologie pour Eroiste",
     },
   ];
 

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import { manifestoImages } from '../data/manifestoImages'
 
 interface Article {
   id: number
@@ -25,7 +26,7 @@ const articles: Article[] = [
     category: "Stratégie",
     date: "12 juillet 2025",
     readTime: "12 min",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1080&q=80"
+    image: manifestoImages.growth
   },
   {
     id: 2,
@@ -34,7 +35,7 @@ const articles: Article[] = [
     category: "Design",
     date: "28 juin 2025",
     readTime: "10 min",
-    image: "https://images.unsplash.com/photo-1732284081090-8880f1e1905b?w=1080&q=80"
+    image: manifestoImages.design
   },
   {
     id: 3,
@@ -43,7 +44,7 @@ const articles: Article[] = [
     category: "Studio",
     date: "15 mai 2025",
     readTime: "9 min",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1080&q=80"
+    image: manifestoImages.studio
   }
 ]
 

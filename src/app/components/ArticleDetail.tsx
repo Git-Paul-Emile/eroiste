@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
+import { manifestoImages } from '../data/manifestoImages'
 
 interface ArticleDetailProps {
   articleId: number
@@ -15,7 +16,7 @@ const articles = [
     category: "Stratégie",
     date: "12 juillet 2025",
     readTime: "12 min",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1400&q=80",
+    image: manifestoImages.growth,
     sections: [
       {
         heading: "L'Afrique ne gagnera pas en copiant la Silicon Valley",
@@ -37,7 +38,7 @@ const articles = [
     category: "Design",
     date: "28 juin 2025",
     readTime: "10 min",
-    image: "https://images.unsplash.com/photo-1732284081090-8880f1e1905b?w=1400&q=80",
+    image: manifestoImages.design,
     sections: [
       {
         heading: "Concevoir pour l'Afrique commence par comprendre l'humain africain",
@@ -60,7 +61,7 @@ const articles = [
     category: "Studio",
     date: "15 mai 2025",
     readTime: "9 min",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80",
+    image: manifestoImages.studio,
     sections: [
       {
         heading: "Une nouvelle génération de studio pour accompagner les organisations africaines ambitieuses",
