@@ -1,5 +1,9 @@
+import growthImage from '../../../1-Photo de Cash Macanaya. jpg.jpg'
+import designImage from '../../../2- jackson-kondili-srIQDwnmiPU-unsplash.jpg'
+import studioImage from '../../../3-tirza-van-dijk-o1SKqmgSDbg-unsplash.jpg'
+
 export const manifestoImages = {
-  growth: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1400&q=80',
-  design: 'https://images.unsplash.com/photo-1732284081090-8880f1e1905b?w=1400&q=80',
-  studio: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80',
+  growth: growthImage,
+  design: designImage,
+  studio: studioImage,
 } as const
