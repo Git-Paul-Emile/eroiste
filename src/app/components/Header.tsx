@@ -1,15 +1,10 @@
-import image_logo_1_3 from '../../imports/logo_1-3.png'
-import image_logo_1_4 from '../../imports/logo_1-4.png'
-import image_logo_1_2 from '../../imports/logo_1-2.png'
 'use client'
 
 import { useState, useEffect } from 'react'
 import { Menu, X, Linkedin, Facebook, Instagram, Twitter, Mail, Phone, MapPin, ChevronDown } from 'lucide-react'
 import { Button } from './ui/button'
 import { ThemeToggle } from './ThemeToggle'
-import logoLight from '../../imports/logo_1.png'
-import logoDark from '../../imports/logo_4.png'
-import logo2 from '../../imports/logo_2.svg'
+import logo from '../../../logo_1.svg'
 import samsErpCover from '../../imports/media/sams-erp.jpg'
 import agentTrackerCover from '../../imports/media/agent-tracker-wireframes.jpg'
 import studiosKouratierCover from '../../imports/media/studios-kouratier.svg'
@@ -207,7 +202,7 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
                 className="hover:opacity-75 transition-all duration-300"
               >
                 <img
-                  src={image_logo_1_3}
+                  src={logo}
                   alt="Eroiste"
                   className="w-auto"
                   style={{
@@ -276,10 +271,9 @@ export function Header({ isDark, onThemeToggle, currentPage, onPageChange }: Hea
             }}
           >
             <img
-              src={logo2}
+              src={logo}
               alt="Eroiste"
               className="block h-10 w-auto max-w-[180px] object-contain"
-              style={{ filter: 'brightness(0) invert(1)' }}
             />
           </button>
           <button

@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowUpRight, ArrowUp } from 'lucide-react'
-import logoSvg from '../../imports/logo_1-1.png'
+import logo from '../../../logo_1.svg'
 
 type Page = 'home' | 'studio' | 'e.venture' | 'blog' | 'work' | 'quote' | 'erocore' | 'design' | 'animation' | 'software' | 'ai-blockchain' | 'analytics'
 
@@ -96,10 +96,10 @@ export function Footer({ onPageChange }: FooterProps = {}) {
               className="hover:opacity-80 transition-opacity duration-300"
             >
               <img
-                src={logoSvg}
+                src={logo}
                 alt="Eroiste"
-                className="w-auto opacity-85"
-                style={{ height: '300px' }}
+                className="w-auto max-w-full opacity-85"
+                style={{ height: '88px' }}
               />
             </button>
           </div>
