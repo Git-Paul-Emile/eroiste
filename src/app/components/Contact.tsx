@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle, ChevronDown } from 'lucide-react'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Textarea } from './ui/textarea'
+import { sendContactForm } from '../lib/sendContactForm'
 
 export function Contact() {
   const [isExpanded, setIsExpanded] = useState(false)
@@ -19,6 +20,8 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [submitError, setSubmitError] = useState('')
+  const [honeypot, setHoneypot] = useState('')
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {}
@@ -53,18 +56,25 @@ export function Contact() {
     }
 
     setIsSubmitting(true)
+    setSubmitError('')
 
-    // Simulate form submission
+    const result = await sendContactForm(formData, honeypot)
+    setIsSubmitting(false)
+
+    if (!result.ok) {
+      if (result.fieldErrors) setErrors(result.fieldErrors)
+      setSubmitError(result.message)
+      return
+    }
+
+    setIsSubmitted(true)
+    setFormData({ name: '', email: '', phone: '', interest: '', serviceType: '', message: '' })
+    setHoneypot('')
+
+    // Reset success message after 5 seconds
     setTimeout(() => {
-      setIsSubmitting(false)
-      setIsSubmitted(true)
-      setFormData({ name: '', email: '', phone: '', interest: '', serviceType: '', message: '' })
-      
-      // Reset success message after 5 seconds
-      setTimeout(() => {
-        setIsSubmitted(false)
-      }, 5000)
-    }, 1500)
+      setIsSubmitted(false)
+    }, 5000)
   }
 
   const handleInputChange = (field: string, value: string) => {
@@ -117,8 +127,8 @@ export function Contact() {
             <div className="space-y-6 pt-6">
               <div>
                 <p className="text-xs font-medium text-[#8A8780] mb-2 uppercase tracking-wider">EMAIL</p>
-                <a href="mailto:parler@eroiste.co" className="text-[#F0EDE6] text-lg hover:text-[#1B5BFF] transition-colors">
-                  parler@eroiste.co
+                <a href="mailto:parler@eroiste.com" className="text-[#F0EDE6] text-lg hover:text-[#1B5BFF] transition-colors">
+                  parler@eroiste.com
                 </a>
               </div>
               <div>
@@ -152,6 +162,20 @@ export function Contact() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-10">
+                {/* Anti-spam honeypot: hidden from humans, ignored by the server if filled */}
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 {/* Full Name */}
                 <div className="group">
                   <label htmlFor="name" className="block text-xs font-semibold text-[#8A8780] mb-4 uppercase tracking-widest">
@@ -291,6 +315,12 @@ export function Contact() {
                     </p>
                   )}
                 </div>
+
+                {submitError && (
+                  <p role="alert" className="text-sm text-red-400">
+                    {submitError}
+                  </p>
+                )}
 
                 {/* Submit Button */}
                 <div className="flex justify-between items-center pt-8 border-t border-[rgba(240,237,230,0.08)]">
